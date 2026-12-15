@@ -9,6 +9,14 @@
         state: present
         update_cache: true
 
+    # The image ships wget. A minimal host does not (the incident in ARDS-017).
+    # Removing it here makes the role install it.
+    - name: Remove wget so the role has to install it
+      ansible.builtin.apt:
+        name: wget
+        state: absent
+        purge: true
+
     - name: Create the login user the role installs for
       ansible.builtin.user:
         name: vmuser

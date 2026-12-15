@@ -63,6 +63,11 @@
       ansible.builtin.command: git-lfs version
       changed_when: false
 
+    - name: Run wget
+      ansible.builtin.command: wget --version  # noqa: command-instead-of-module
+      changed_when: false
+      register: wget_version
+
     - name: Read the system-wide git config
       ansible.builtin.slurp:
         src: /etc/gitconfig
@@ -119,6 +124,8 @@
           - ansible_facts.getent_passwd.vmuser[5] == '/usr/bin/zsh'
           - "'git-lfs' in ansible_facts.packages"
           - "'git-lfs filter-process' in (system_gitconfig.content | b64decode)"
+          - "'wget' in ansible_facts.packages"
+          - wget_version.stdout is search('^GNU Wget ')
           - uv_version.stdout is search('^uv 0[.]13[.]6 ')
           - uvx_version.stdout is search('^uvx 0[.]13[.]6 ')
           - claude_version.stdout is search('Claude Code')
