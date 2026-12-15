@@ -18,14 +18,16 @@ identity that outlives a disconnect.
 ## What it installs
 
 - **apt full-upgrade**: a cloud image is only patched to its build date.
-- **Base packages**: `ca-certificates`, `tmux`, `git-lfs` and `curl`. tmux is the
-  host-side session multiplexer that keeps long-running sessions alive across
+- **Base packages**: `ca-certificates`, `tmux`, `git-lfs`, `curl` and `wget`. tmux is
+  the host-side session multiplexer that keeps long-running sessions alive across
   disconnects, kept in one place rather than baked into every devcontainer. `git-lfs`
   serves the git that runs on the host — an editor over Remote-SSH, a coding agent.
   Debian's package sets the LFS filters in `/etc/gitconfig` on install, so clones fetch
   LFS content instead of pointer files. curl is what the operator and the
   apt-repository key downloads use. Keep curl when you override
-  `dev_stack_base_packages`; the key downloads need it.
+  `dev_stack_base_packages`; the key downloads need it. wget is what VS Code
+  Remote-SSH uses to install and update its server; the installer seen in ARDS-017
+  asks for wget and does not fall back to curl.
 - **qemu-guest-agent**, only with `dev_stack_qemu_guest_agent: true`: it reports
   the guest IP and heartbeat to a QEMU/Proxmox host and is useless elsewhere.
 - **A container runtime for DevPod**: Docker Engine from Docker's own apt
@@ -184,7 +186,7 @@ values in [`defaults/main.yml`](defaults/main.yml).
 | --- | --- | --- |
 | `dev_stack_user` | `vmuser` | Login user the stack is installed for. |
 | `dev_stack_apt_upgrade` | `true` | Run `apt dist-upgrade` first. |
-| `dev_stack_base_packages` | `ca-certificates`, `tmux`, `git-lfs`, `curl` | Base packages for every host. Keep `curl` when you override it. |
+| `dev_stack_base_packages` | `ca-certificates`, `tmux`, `git-lfs`, `curl`, `wget` | Base packages for every host. Keep `curl` when you override it. |
 | `dev_stack_qemu_guest_agent` | `false` | Install and start qemu-guest-agent; set it on a QEMU/Proxmox VM. |
 | `dev_stack_container_runtime` | `docker` | `docker`, `podman` (rootless) or `none`; see "Container runtime". |
 | `dev_stack_install_docker` | `true` | Deprecated: `false` means runtime `none`. |
