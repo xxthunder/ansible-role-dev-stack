@@ -1,6 +1,6 @@
 # [ARDS-017] Install `wget` with the base packages
 
-**Status**: Open
+**Status**: In Progress
 **Priority**: High
 **Component**: `defaults/main.yml`, `README.md`, test scenario
 **Related**: [ARDS-009](ards-009.md): the same reasoning for `git-lfs`, a tool that VS Code
