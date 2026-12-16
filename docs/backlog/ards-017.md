@@ -1,6 +1,6 @@
-# [ARDS-017] Install `wget` with the base packages
+# [ARDS-017] ✅ DONE - Install `wget` with the base packages
 
-**Status**: In Progress
+**Status**: Done (2026-12-16)
 **Priority**: High
 **Component**: `defaults/main.yml`, `README.md`, test scenario
 **Related**: [ARDS-009](ards-009.md): the same reasoning for `git-lfs`, a tool that VS Code
@@ -34,10 +34,10 @@ is installed. Whether older VS Code versions used `curl` was not checked.
   host. A consumer who overrides the list leaves it out by doing so.
 
 **Acceptance Criteria**:
-- [ ] `dev_stack_base_packages` defaults to `ca-certificates`, `tmux`, `git-lfs`, `curl`,
+- [x] `dev_stack_base_packages` defaults to `ca-certificates`, `tmux`, `git-lfs`, `curl`,
       `wget`
-- [ ] The default test scenario asserts that `wget --version` runs
-- [ ] The README and the comment in `defaults/main.yml` name the new default and why;
+- [x] The default test scenario asserts that `wget --version` runs
+- [x] The README and the comment in `defaults/main.yml` name the new default and why;
       `meta/argument_specs.yml` keeps no values
-- [ ] CI is green on the pull request
-- [ ] Released as a release candidate for the consumer to verify on a real host
+- [x] CI is green on the pull request
+- [x] Released as a release candidate for the consumer to verify on a real host
