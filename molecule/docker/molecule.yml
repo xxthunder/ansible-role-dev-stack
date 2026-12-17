@@ -1,0 +1,20 @@
+---
+# Converges the Docker path with dockerd running on a host without
+# python3-debian (ARDS-004h). Debian 13 only; Ubuntu is ARDS-005.
+dependency:
+  name: galaxy
+driver:
+  name: docker
+platforms:
+  - name: docker-debian13
+    image: geerlingguy/docker-debian13-ansible:latest
+    command: /lib/systemd/systemd
+    privileged: true
+    cgroupns_mode: host
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup:rw
+    pre_build_image: true
+provisioner:
+  name: ansible
+verifier:
+  name: ansible

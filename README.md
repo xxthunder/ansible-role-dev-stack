@@ -234,12 +234,12 @@ values in [`defaults/main.yml`](defaults/main.yml).
 (`get_url` skips when the file exists). Bump `dev_stack_devpod_version` and
 re-run to upgrade.
 
-**Claude Code and gh behind a proxy:** the role downloads each signing key with curl as the
+**Apt repository keys behind a proxy:** the role downloads each signing key with curl as the
 connecting user, so that user's proxy variables apply. curl, not `get_url`: Python 3.13
 and later refuse a TLS-inspecting proxy's CA whose Basic Constraints are not marked
 critical, and curl accepts it once the CA is in the system trust store. apt fetches as
 root and needs its own proxy setting in `/etc/apt/apt.conf.d/` (`Acquire::http::Proxy`
-and `Acquire::https::Proxy`). This holds for both apt repositories, Anthropic's and
+and `Acquire::https::Proxy`). This holds for all three apt repositories: Docker's, Anthropic's and
 GitHub's. Claude Code and gh run as the user and take their proxy from the user's
 environment: set `HTTPS_PROXY`/`https_proxy` and `NO_PROXY`. Claude Code also needs
 `NODE_EXTRA_CA_CERTS` where TLS inspection replaces certificates; gh, a Go program, uses
@@ -271,6 +271,8 @@ resolve against. Apply once; later `--check` runs are exact.
 - `molecule test` converges the role in a systemd-enabled Debian 13 container,
   checks idempotence and verifies the result. Docker and the persistent agent are
   off in that scenario.
+- `molecule test -s docker` converges the Docker path with dockerd running on a
+  Debian 13 host without `python3-debian`.
 - `tests/test_agent_selection.sh` and `tests/test_agent_convergence.sh` exercise
   the agent logic against real `ssh-agent` processes; they need `zsh` and
   `ssh-agent`, nothing else. `tests/test_role_hygiene.sh` checks that the role

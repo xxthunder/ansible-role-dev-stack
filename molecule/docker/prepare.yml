@@ -1,0 +1,23 @@
+---
+- name: Prepare
+  hosts: all
+  become: true
+  tasks:
+    - name: Install openssh-server so the sshd drop-in can be validated and reloaded
+      ansible.builtin.apt:
+        name: openssh-server
+        state: present
+        update_cache: true
+
+    - name: Create the login user the role installs for
+      ansible.builtin.user:
+        name: vmuser
+        create_home: true
+        shell: /bin/bash
+
+    # A minimal host lacks python3-debian. The role has to install it.
+    - name: Remove python3-debian so the role has to install it
+      ansible.builtin.apt:
+        name: python3-debian
+        state: absent
+        purge: true
