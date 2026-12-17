@@ -1,6 +1,6 @@
 # [ARDS-004h] The Docker path fails on a minimal host: `deb822_repository` needs `python3-debian`
 
-**Status**: Open
+**Status**: In Progress
 **Priority**: Medium
 **Component**: `tasks/main.yml` (Docker block), test scenario
 
