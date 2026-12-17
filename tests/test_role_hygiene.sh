@@ -81,6 +81,15 @@ check "H6: the ubc download runs as the connecting user" \
 check "H7: the ubc download uses curl, not get_url" \
   "$(grep -c 'ansible\.builtin\.get_url:' "$UBC" 2>/dev/null | head -n1 || true) $(printf '%s' "$ubc_task" | grep -c -- '- curl$')" "0 1"
 
+# Docker's key comes with curl through apt_repo.yml for the same reason as H4, and
+# the repository comes from there too, which installs python3-debian before
+# deb822_repository needs it. The block runs from its "- name:" line at column 0
+# to the next one.
+docker_task=$(awk '/^- name:/ { if (found) exit; if ($0 ~ /Install Docker Engine/) found=1 }
+  found { print }' "$TASKS" 2>/dev/null)
+check "H8: the Docker key download uses curl through apt_repo.yml, not get_url" \
+  "$(printf '%s\n' "$docker_task" | grep -c 'ansible\.builtin\.get_url:') $(printf '%s\n' "$docker_task" | grep -c 'include_tasks: apt_repo\.yml')" "0 1"
+
 echo
 if [ "$fails" -eq 0 ]; then echo "all passed"; else echo "$fails failed"; fi
 exit "$fails"

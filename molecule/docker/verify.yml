@@ -1,0 +1,48 @@
+---
+- name: Verify
+  hosts: all
+  become: true
+  tasks:
+    - name: Gather package facts
+      ansible.builtin.package_facts:
+
+    - name: Gather service facts
+      ansible.builtin.service_facts:
+
+    - name: Read the Docker apt repository
+      ansible.builtin.slurp:
+        src: /etc/apt/sources.list.d/docker.sources
+      register: docker_sources
+
+    - name: Stat the Docker signing key
+      ansible.builtin.stat:
+        path: /etc/apt/keyrings/docker.asc
+      register: docker_keyring
+
+    - name: Ask dockerd for its version as root
+      ansible.builtin.command: docker info --format '{{ "{{" }} .ServerVersion {{ "}}" }}'
+      changed_when: false
+      register: docker_info
+
+    - name: Look up the docker group
+      ansible.builtin.getent:
+        database: group
+        key: docker
+
+    - name: Assert Docker is installed and running
+      ansible.builtin.assert:
+        that:
+          - "'URIs: https://download.docker.com/linux/debian' in (docker_sources.content | b64decode)"
+          - "'Suites: trixie' in (docker_sources.content | b64decode)"
+          - "'Components: stable' in (docker_sources.content | b64decode)"
+          - "'Signed-By: /etc/apt/keyrings/docker.asc' in (docker_sources.content | b64decode)"
+          - docker_keyring.stat.exists
+          - "'docker-ce' in ansible_facts.packages"
+          - "'docker-ce-cli' in ansible_facts.packages"
+          - "'containerd.io' in ansible_facts.packages"
+          - "'docker-buildx-plugin' in ansible_facts.packages"
+          - "'docker-compose-plugin' in ansible_facts.packages"
+          - ansible_facts.services['docker.service'].state == 'running'
+          - ansible_facts.services['docker.service'].status == 'enabled'
+          - docker_info.stdout | length > 0
+          - "'vmuser' in (ansible_facts.getent_group.docker[2] | split(','))"

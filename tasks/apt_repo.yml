@@ -1,14 +1,15 @@
 ---
-# Add one third-party apt repository and install one package from it. Included
+# Add one third-party apt repository and install packages from it. Included
 # from main.yml with these variables:
-#   dev_stack_apt_repo_label    name for task titles, e.g. "Claude Code"
-#   dev_stack_apt_repo_key_url  where the signing key is fetched
-#   dev_stack_apt_repo_keyring  file name under /etc/apt/keyrings/
-#   dev_stack_apt_repo_name     deb822 repository name
-#   dev_stack_apt_repo_uri      repository URI
-#   dev_stack_apt_repo_suite    suite (release channel)
-#   dev_stack_apt_repo_package  package to install
-# Component main and architecture amd64 are fixed.
+#   dev_stack_apt_repo_label       name for task titles, e.g. "Claude Code"
+#   dev_stack_apt_repo_key_url     where the signing key is fetched
+#   dev_stack_apt_repo_keyring     file name under /etc/apt/keyrings/
+#   dev_stack_apt_repo_name        deb822 repository name
+#   dev_stack_apt_repo_uri         repository URI
+#   dev_stack_apt_repo_suite       suite (release channel)
+#   dev_stack_apt_repo_components  list of repository components, e.g. [main]
+#   dev_stack_apt_repo_packages    list of packages to install
+# Architecture amd64 is fixed.
 - name: "Forget the temp file of an earlier include before {{ dev_stack_apt_repo_label }}"
   # A fact outlives the include; if the tempfile step below fails, `always:`
   # must not remove the earlier include's path.
@@ -81,15 +82,15 @@
         types: [deb]
         uris: "{{ dev_stack_apt_repo_uri }}"
         suites: ["{{ dev_stack_apt_repo_suite }}"]
-        components: [main]
+        components: "{{ dev_stack_apt_repo_components }}"
         architectures: [amd64]
         signed_by: "/etc/apt/keyrings/{{ dev_stack_apt_repo_keyring }}"
         state: present
         enabled: true
 
-    - name: "Install the package of {{ dev_stack_apt_repo_label }}"
+    - name: "Install the packages of {{ dev_stack_apt_repo_label }}"
       ansible.builtin.apt:
-        name: "{{ dev_stack_apt_repo_package }}"
+        name: "{{ dev_stack_apt_repo_packages }}"
         state: present
         update_cache: true
 
