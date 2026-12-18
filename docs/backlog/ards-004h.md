@@ -1,6 +1,6 @@
-# [ARDS-004h] The Docker path fails on a minimal host: `deb822_repository` needs `python3-debian`
+# [ARDS-004h] ✅ DONE - The Docker path fails on a minimal host: `deb822_repository` needs `python3-debian`
 
-**Status**: In Progress
+**Status**: Done (2026-12-18)
 **Priority**: Medium
 **Component**: `tasks/main.yml` (Docker block), test scenario
 
@@ -36,6 +36,6 @@ distro failed at "Add the Docker apt repository" with "No module named 'debian'"
   Docker path stays with [ARDS-005](ards-005.md).
 
 **Acceptance Criteria**:
-- [ ] A scenario converges the Docker path on a minimal Debian 13 host
-- [ ] The role installs `python3-debian` before adding the repository (or sets
+- [x] A scenario converges the Docker path on a minimal Debian 13 host
+- [x] The role installs `python3-debian` before adding the repository (or sets
       `install_python_debian`)
