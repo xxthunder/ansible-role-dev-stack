@@ -13,18 +13,26 @@ that a renamed or reformatted task does not break a check or hide a violation.
 
 ## Description
 
-`tests/test_role_hygiene.sh` checks rules about the structure of the task files (H1 to H8):
-a key download runs with `become: false`, it uses curl and not `get_url`, every uv run
-carries `environment:`, the Docker block goes through `apt_repo.yml`. It finds a task with
-`awk`, by its indentation or by its title, and it counts lines with `grep -c`. That ties
-each check to the layout of the YAML, not to its meaning:
+`tests/test_role_hygiene.sh` checks these rules about the task files:
 
-- A check that cannot find its task sees counts of zero. H8 finds the Docker block by the
-  title "Install Docker Engine" at column 0. After a rename it fails with `got: 0 0`, which
-  does not say that the task was not found.
-- A check that expects zero hits can pass on a violation written in another form. H1
-  greps for the path of the user's `ssh-agent.service` followed by a closing quote; the
-  same path written without quotes escapes it.
+- No task touches the user's own `~/.config/systemd/user/ssh-agent.service`.
+- No task names a path in the user's `~/.local/bin`, except a `stat`.
+- The signing key of an apt repository is downloaded as the connecting user
+  (`become: false`), and with curl, not `get_url`.
+- Every uv run gets the connecting user's proxy variables through `environment:`, and the
+  task that reads those variables runs as the connecting user.
+- The ubc download runs as the connecting user, and with curl, not `get_url`.
+- The Docker block adds its apt repository through `apt_repo.yml`, not with `get_url`.
+
+It finds a task with `awk`, by its indentation or by its title, and it counts lines with
+`grep -c`. That ties each check to the layout of the YAML, not to its meaning:
+
+- A check that cannot find its task sees counts of zero. The Docker check finds the Docker
+  block by the title "Install Docker Engine" at column 0. After a rename it fails with
+  `got: 0 0`, which does not say that the task was not found.
+- A check that expects zero hits can pass on a violation written in another form. The
+  `ssh-agent.service` check greps for the path followed by a closing quote; the same path
+  written without quotes escapes it.
 - Every new check adds another `awk` program that a reader has to work through.
 
 The other two shell tests (`test_agent_selection.sh`, `test_agent_convergence.sh`) test the
@@ -41,7 +49,7 @@ Raised in the review of [ARDS-004h](ards-004h.md), pull request
 
 ## Acceptance criteria
 
-- [ ] Each of the checks H1 to H8 is a pytest test that loads the task files with PyYAML.
+- [ ] Each rule listed in the Description is a pytest test that loads the task files with PyYAML.
 - [ ] Each test finds its task by the task's content, not by its title or indentation.
 - [ ] A test that cannot find its task fails with a message that names the missing task.
 - [ ] Each new test fails once against a task file that breaks its rule, before it passes.
