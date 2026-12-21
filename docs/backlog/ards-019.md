@@ -45,7 +45,7 @@ Bubblewrap comes from Debian's own `bubblewrap` package: no third-party reposito
 - [ ] `dev_stack_nodejs_major` (default `24`) sets the major version in the repository URI. The defaults state why NodeSource and why 24.
 - [ ] `node`, `npm` and `npx` are on the `PATH` of `dev_stack_user`, and each prints a version.
 - [ ] `dev_stack_install_bubblewrap` (default `false`) installs Debian's `bubblewrap` package. The defaults state why: the native sandbox of host-side agent tooling.
-- [ ] `meta/argument_specs.yml` and the README's variable table name all three new variables.
+- [ ] `meta/argument_specs.yml` and the README's variable table name every new variable: the two flags, the major version, and NodeSource's key URL and repository URI, which follow the pattern of gh and Claude Code.
 - [ ] The README says that Bubblewrap needs unprivileged user namespaces, which Debian 13 allows by default.
 - [ ] The README's paragraph on apt repositories behind a proxy names NodeSource's repository. It says that `npm` and `npx` need `NODE_EXTRA_CA_CERTS` behind TLS inspection.
 - [ ] `molecule/default` turns both flags on. Its verify step asserts that `node --version` starts with `v<dev_stack_nodejs_major>.`, that `npm --version` and `npx --version` exit 0, and that `bwrap --version` exits 0.
