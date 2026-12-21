@@ -56,9 +56,9 @@ Bubblewrap comes from Debian's own `bubblewrap` package: no third-party reposito
 
 On a real host provisioned with `dev_stack_install_nodejs: true` and `dev_stack_install_bubblewrap: true`, as `dev_stack_user`:
 
-- [ ] `bwrap --unshare-all --ro-bind / / true` exits 0.
-- [ ] In a scratch repository, `npx @ai-hero/sandcastle init` with Claude Code and Bubblewrap writes `.sandcastle/`.
-- [ ] One small Sandcastle run under `bwrap()`, with the agent's login in `.sandcastle/.env`, brings back a commit.
+- [x] `bwrap --unshare-all --ro-bind / / true` exits 0.
+- [x] In a scratch repository, `npx @ai-hero/sandcastle init` with Claude Code and Bubblewrap writes `.sandcastle/`.
+- [x] One small Sandcastle run under `bwrap()`, with the agent's login in `.sandcastle/.env`, brings back a commit.
 
 ## Scope Decisions
 
