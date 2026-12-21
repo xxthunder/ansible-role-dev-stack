@@ -56,6 +56,10 @@ identity that outlives a disconnect.
   repository; `apt upgrade` updates it. The signing key is fetched fresh on every run,
   because GitHub rotated it in 2026. The login stays with the operator: `gh auth login`
   once per host.
+- **Node.js**, only with `dev_stack_install_nodejs: true`: the runtime with `npm` and `npx`,
+  for agent tooling that ships through npm. It comes from NodeSource's signed apt
+  repository; the major version comes from `dev_stack_nodejs_major`. On a host with
+  Debian's `nodejs` and `npm`, apt replaces them.
 - **Build prerequisites**, only with `dev_stack_install_build_prerequisites: true`: what a
   CMake/Poetry product line needs to build on the host itself, outside its dev container.
   The apt packages in `dev_stack_build_packages`, the CPython versions in
@@ -218,6 +222,10 @@ values in [`defaults/main.yml`](defaults/main.yml).
 | `dev_stack_install_gh` | `false` | Install gh from GitHub's apt repository. |
 | `dev_stack_gh_gpg_url` | GitHub's key URL | GitHub's apt signing key. |
 | `dev_stack_gh_repo_uri` | `https://cli.github.com/packages` | GitHub's apt repository for gh. |
+| `dev_stack_install_nodejs` | `false` | Install Node.js with npm and npx from NodeSource's apt repository. |
+| `dev_stack_nodejs_major` | `24` | Node.js major version; selects the NodeSource repository. |
+| `dev_stack_nodejs_gpg_url` | NodeSource's key URL | NodeSource's apt signing key. |
+| `dev_stack_nodejs_repo_uri` | derived from the major version | NodeSource's apt repository for that major version. |
 | `dev_stack_install_build_prerequisites` | `false` | Install the build prerequisites of a C/C++ product line; needs a uv. |
 | `dev_stack_build_packages` | `libc6-dev`, `build-essential`, `7zip`, `pipx` | apt packages the build prerequisites install. |
 | `dev_stack_build_pythons` | `["3.13"]` | CPython versions uv installs for the user. |
@@ -239,11 +247,11 @@ connecting user, so that user's proxy variables apply. curl, not `get_url`: Pyth
 and later refuse a TLS-inspecting proxy's CA whose Basic Constraints are not marked
 critical, and curl accepts it once the CA is in the system trust store. apt fetches as
 root and needs its own proxy setting in `/etc/apt/apt.conf.d/` (`Acquire::http::Proxy`
-and `Acquire::https::Proxy`). This holds for all three apt repositories: Docker's, Anthropic's and
-GitHub's. Claude Code and gh run as the user and take their proxy from the user's
-environment: set `HTTPS_PROXY`/`https_proxy` and `NO_PROXY`. Claude Code also needs
-`NODE_EXTRA_CA_CERTS` where TLS inspection replaces certificates; gh, a Go program, uses
-the system trust store.
+and `Acquire::https::Proxy`). This holds for all four apt repositories: Docker's, Anthropic's, GitHub's
+and NodeSource's. Claude Code, gh, `npm` and `npx` run as the user and take their proxy from
+the user's environment: set `HTTPS_PROXY`/`https_proxy` and `NO_PROXY`. Claude Code, `npm`
+and `npx` also need `NODE_EXTRA_CA_CERTS` where TLS inspection replaces certificates; gh, a
+Go program, uses the system trust store.
 
 ## Example playbook
 

@@ -127,6 +127,18 @@ argument_specs:
       dev_stack_gh_repo_uri:
         type: str
         description: URI of the apt repository.
+      dev_stack_install_nodejs:
+        type: bool
+        description: Install Node.js with npm and npx from NodeSource's apt repository.
+      dev_stack_nodejs_major:
+        type: int
+        description: Node.js major version; selects the NodeSource repository.
+      dev_stack_nodejs_gpg_url:
+        type: str
+        description: Download URL of the repository's signing key.
+      dev_stack_nodejs_repo_uri:
+        type: str
+        description: URI of the apt repository; derived from the major version.
       dev_stack_install_zsh:
         type: bool
         description: Install zsh and oh-my-zsh for the user.

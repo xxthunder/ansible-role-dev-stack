@@ -59,6 +59,37 @@
         path: /etc/apt/keyrings/githubcli-archive-keyring.gpg
       register: gh_keyring
 
+    - name: Run node as the login user
+      become: true
+      become_user: vmuser
+      ansible.builtin.command: node --version
+      changed_when: false
+      register: node_version
+
+    - name: Run npm as the login user
+      become: true
+      become_user: vmuser
+      ansible.builtin.command: npm --version
+      changed_when: false
+      register: npm_version
+
+    - name: Run npx as the login user
+      become: true
+      become_user: vmuser
+      ansible.builtin.command: npx --version
+      changed_when: false
+      register: npx_version
+
+    - name: Read the NodeSource apt repository
+      ansible.builtin.slurp:
+        src: /etc/apt/sources.list.d/nodesource.sources
+      register: nodesource_sources
+
+    - name: Stat the NodeSource signing key
+      ansible.builtin.stat:
+        path: /etc/apt/keyrings/nodesource.asc
+      register: nodesource_keyring
+
     - name: Run git-lfs
       ansible.builtin.command: git-lfs version
       changed_when: false
@@ -138,6 +169,15 @@
           - gh_keyring.stat.exists
           - gh_keyring.stat.mode == '0644'
           - gh_keyring.stat.pw_name == 'root'
+          - node_version.stdout is search('^v24[.]')
+          - npm_version.rc == 0
+          - npx_version.rc == 0
+          - "'deb.nodesource.com/node_24.x' in (nodesource_sources.content | b64decode)"
+          - "'Suites: nodistro' in (nodesource_sources.content | b64decode)"
+          - "'Signed-By: /etc/apt/keyrings/nodesource.asc' in (nodesource_sources.content | b64decode)"
+          - nodesource_keyring.stat.exists
+          - nodesource_keyring.stat.mode == '0644'
+          - nodesource_keyring.stat.pw_name == 'root'
           - "'libc6-dev' in ansible_facts.packages"
           - "'build-essential' in ansible_facts.packages"
           - "'7zip' in ansible_facts.packages"
