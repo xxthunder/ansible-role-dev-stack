@@ -1,5 +1,5 @@
 ---
-status: Open
+status: In Progress
 priority: Medium
 component: "`tasks/main.yml`, `defaults/main.yml`, `meta/argument_specs.yml`, `README.md`, `molecule/default`, `molecule/agent`"
 related: [ARDS-013, ARDS-014]
