@@ -139,6 +139,9 @@ argument_specs:
       dev_stack_nodejs_repo_uri:
         type: str
         description: URI of the apt repository; derived from the major version.
+      dev_stack_install_bubblewrap:
+        type: bool
+        description: Install Bubblewrap, the native sandbox for host-side agent tooling.
       dev_stack_install_zsh:
         type: bool
         description: Install zsh and oh-my-zsh for the user.
