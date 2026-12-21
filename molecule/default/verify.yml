@@ -80,6 +80,13 @@
       changed_when: false
       register: npx_version
 
+    - name: Run bwrap as the login user
+      become: true
+      become_user: vmuser
+      ansible.builtin.command: bwrap --version
+      changed_when: false
+      register: bwrap_version
+
     - name: Read the NodeSource apt repository
       ansible.builtin.slurp:
         src: /etc/apt/sources.list.d/nodesource.sources
@@ -172,6 +179,7 @@
           - node_version.stdout is search('^v24[.]')
           - npm_version.rc == 0
           - npx_version.rc == 0
+          - bwrap_version.rc == 0
           - "'deb.nodesource.com/node_24.x' in (nodesource_sources.content | b64decode)"
           - "'Suites: nodistro' in (nodesource_sources.content | b64decode)"
           - "'Signed-By: /etc/apt/keyrings/nodesource.asc' in (nodesource_sources.content | b64decode)"

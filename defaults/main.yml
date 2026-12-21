@@ -174,6 +174,12 @@ dev_stack_nodejs_major: 24
 dev_stack_nodejs_gpg_url: "https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key"
 dev_stack_nodejs_repo_uri: "https://deb.nodesource.com/node_{{ dev_stack_nodejs_major }}.x"
 
+# --- Bubblewrap (native sandbox) ---------------------------------------------
+# Off by default. Debian's bubblewrap is the native sandbox of host-side agent
+# tooling (Sandcastle's bwrap(), Claude Code's Bash sandbox). It needs
+# unprivileged user namespaces, which Debian 13 allows by default.
+dev_stack_install_bubblewrap: false
+
 # --- Shell (zsh + oh-my-zsh) -------------------------------------------------
 # The operator's interactive shell on the host. zsh is also load-bearing for the
 # ssh-agent wiring below: zsh sources ~/.zshenv on EVERY invocation, including

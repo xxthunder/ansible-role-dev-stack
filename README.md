@@ -60,6 +60,9 @@ identity that outlives a disconnect.
   for agent tooling that ships through npm. It comes from NodeSource's signed apt
   repository; the major version comes from `dev_stack_nodejs_major`. On a host with
   Debian's `nodejs` and `npm`, apt replaces them.
+- **Bubblewrap**, only with `dev_stack_install_bubblewrap: true`: Debian's `bubblewrap`,
+  the native sandbox that host-side agent tooling such as Sandcastle runs its agents in. It
+  needs unprivileged user namespaces, which Debian 13 allows by default.
 - **Build prerequisites**, only with `dev_stack_install_build_prerequisites: true`: what a
   CMake/Poetry product line needs to build on the host itself, outside its dev container.
   The apt packages in `dev_stack_build_packages`, the CPython versions in
@@ -226,6 +229,7 @@ values in [`defaults/main.yml`](defaults/main.yml).
 | `dev_stack_nodejs_major` | `24` | Node.js major version; selects the NodeSource repository. |
 | `dev_stack_nodejs_gpg_url` | NodeSource's key URL | NodeSource's apt signing key. |
 | `dev_stack_nodejs_repo_uri` | derived from the major version | NodeSource's apt repository for that major version. |
+| `dev_stack_install_bubblewrap` | `false` | Install Bubblewrap, the native sandbox for host-side agent tooling. |
 | `dev_stack_install_build_prerequisites` | `false` | Install the build prerequisites of a C/C++ product line; needs a uv. |
 | `dev_stack_build_packages` | `libc6-dev`, `build-essential`, `7zip`, `pipx` | apt packages the build prerequisites install. |
 | `dev_stack_build_pythons` | `["3.13"]` | CPython versions uv installs for the user. |

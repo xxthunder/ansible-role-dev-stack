@@ -241,6 +241,15 @@
     dev_stack_apt_repo_packages: [nodejs]
   when: dev_stack_install_nodejs | bool
 
+# --- Bubblewrap --------------------------------------------------------------
+- name: Install Bubblewrap
+  ansible.builtin.apt:
+    name: bubblewrap
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+  when: dev_stack_install_bubblewrap | bool
+
 # --- Linger (the user manager without a login) ------------------------------
 - name: Enable linger so user services run without an active login
   # Lets the systemd --user instance — and with it the persistent agent and the
