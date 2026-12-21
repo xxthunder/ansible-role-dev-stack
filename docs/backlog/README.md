@@ -20,7 +20,7 @@
 - [ARDS-004b — A mistyped `dev_stack_user` is created instead of failing](ards-004b.md)
 
 ### In Progress
-- [ARDS-019 — Install Node.js and npm, on request](ards-019.md)
+- [ARDS-019 — Install Node.js and Bubblewrap, on request, for host-side agent tooling](ards-019.md)
 - [ARDS-004 — Harden the role: findings from its first review](ards-004.md)
 - [ARDS-001 — Backlog refinement](ards-001.md)
 
