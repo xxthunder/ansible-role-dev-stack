@@ -57,6 +57,12 @@
           - not ubc_bin.stat.exists
         fail_msg: ubc is off by default; the role must not install it.
 
+    - name: Assert Node.js is not installed while the option is off
+      ansible.builtin.assert:
+        that:
+          - "'nodejs' not in ansible_facts.packages"
+        fail_msg: Node.js is off by default; the role must not install it.
+
     - name: Run the build prerequisites without any uv
       block:
         - name: Include the build prerequisites tasks
